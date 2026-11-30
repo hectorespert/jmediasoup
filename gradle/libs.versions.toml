@@ -12,7 +12,7 @@ palantir = "2.102.0"
 slf4j = "2.0.20"
 spotless = "8.10.4"
 testcontainers = "2.0.5"
-webrtc-java = "0.20.0"
+webrtc-java = "1.0.2"
 
 [libraries]
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jackson-annotations" }

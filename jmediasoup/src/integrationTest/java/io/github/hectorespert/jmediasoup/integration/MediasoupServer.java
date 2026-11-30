@@ -108,7 +108,7 @@ public final class MediasoupServer implements BeforeAllCallback, ParameterResolv
                 // ephemeral range of Linux (32768-60999), where any outgoing connection of the host
                 // can take one first. One worker on 24444, and the plain transports below it too.
                 // VP9 leaves out the x-google-start-bitrate of the router: with an x-google parameter
-                // in the answer, the libwebrtc of webrtc-java 0.20.0 drops the scalability mode of
+                // in the answer, the libwebrtc of webrtc-java 1.0.2 drops the scalability mode of
                 // the encodings, and sends neither SVC nor temporal layers. The other codecs keep it,
                 // since simulcast takes long to send the highest stream from the default start
                 // bitrate.
