@@ -410,7 +410,7 @@ class WebRtcJavaSendTest {
 
         assertEquals("L1T3", video.rtpParameters().encodings().getFirst().scalabilityMode());
         // The answer has the x-google-start-bitrate of the router, with which the encoder factory of
-        // webrtc-java 0.20.0 on Linux and Windows drops the scalability mode; that of macOS keeps it.
+        // webrtc-java 1.0.2 on Linux and Windows drops the scalability mode; that of macOS keeps it.
         // This fails once it no longer drops it. The payload type of the codec depends on the natives:
         // on macOS VideoToolbox lists its codecs first.
         int payloadType = video.rtpParameters().codecs().getFirst().payloadType();

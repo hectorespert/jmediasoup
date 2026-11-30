@@ -13,7 +13,7 @@ Gradle:
 ```kotlin
 dependencies {
     implementation("io.github.hectorespert:jmediasoup:0.4.1")
-    runtimeOnly("dev.onvoid.webrtc:webrtc-java:0.20.0:linux-x86_64")
+    runtimeOnly("dev.onvoid.webrtc:webrtc-java:1.0.2:linux-x86_64")
 }
 ```
 
@@ -28,7 +28,7 @@ Maven:
 <dependency>
     <groupId>dev.onvoid.webrtc</groupId>
     <artifactId>webrtc-java</artifactId>
-    <version>0.20.0</version>
+    <version>1.0.2</version>
     <classifier>linux-x86_64</classifier>
     <scope>runtime</scope>
 </dependency>
@@ -224,7 +224,7 @@ The application needs the natives of each platform it runs on, with the version 
 dependencies {
     implementation("io.github.hectorespert:jmediasoup:0.4.1")
     for (classifier in listOf("linux-x86_64", "macos-aarch64", "windows-x86_64")) {
-        runtimeOnly("dev.onvoid.webrtc:webrtc-java:0.20.0:$classifier")
+        runtimeOnly("dev.onvoid.webrtc:webrtc-java:1.0.2:$classifier")
     }
 }
 ```
@@ -248,7 +248,7 @@ val webrtcClassifier = buildString {
 }
 
 dependencies {
-    runtimeOnly("dev.onvoid.webrtc:webrtc-java:0.20.0:$webrtcClassifier")
+    runtimeOnly("dev.onvoid.webrtc:webrtc-java:1.0.2:$webrtcClassifier")
 }
 ```
 
@@ -278,7 +278,7 @@ Maven does the same with a profile per platform, activated by the operating syst
 <dependency>
     <groupId>dev.onvoid.webrtc</groupId>
     <artifactId>webrtc-java</artifactId>
-    <version>0.20.0</version>
+    <version>1.0.2</version>
     <classifier>${webrtc.classifier}</classifier>
     <scope>runtime</scope>
 </dependency>
@@ -308,7 +308,7 @@ Unlike pymediasoup, whose aiortc does not support them, jmediasoup sends simulca
 
 `0.4.1` covers the basic flow: load the device, send and receive audio and video, pause and resume, replace the track being sent, send and receive data, get stats, restart ICE, and close; and it applies the codec options and sends video in simulcast and SVC.
 
-On Linux and Windows, the video encoders of webrtc-java 0.20.0 drop the scalability mode of the encodings when the answer of mediasoup has an `x-google-*` parameter for the codec, such as the `x-google-start-bitrate` that many routers give their video codecs, or those that the `videoGoogle*` codec options add. Then they send neither SVC nor the temporal layers of simulcast: simulcast still works, with one temporal layer per stream. To send SVC, leave the `x-google-*` parameters out of the VP9 codec of the router. On macOS, whose encoders are others, the scalability mode is kept.
+On Linux and Windows, the video encoders of webrtc-java 1.0.2 drop the scalability mode of the encodings when the answer of mediasoup has an `x-google-*` parameter for the codec, such as the `x-google-start-bitrate` that many routers give their video codecs, or those that the `videoGoogle*` codec options add. Then they send neither SVC nor the temporal layers of simulcast: simulcast still works, with one temporal layer per stream. To send SVC, leave the `x-google-*` parameters out of the VP9 codec of the router. On macOS, whose encoders are others, the scalability mode is kept.
 
 [TODO.md](TODO.md) holds the plan up to parity with pymediasoup and mediasoup-client.
 

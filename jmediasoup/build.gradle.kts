@@ -106,9 +106,10 @@ tasks.named<Javadoc>("javadoc") {
             .java.destinationDirectory
             .get()
             .asFile
-    val webrtcJavaVersion =
-        libs.versions.webrtc.java
-            .get()
+    // javadoc.io has not indexed webrtc-java 1.0.1 and 1.0.2 yet, so the links go to the Javadoc of
+    // 1.0.0, whose API is the same for the types the public API uses. Back to libs.versions.webrtc.java
+    // once javadoc.io has the version of the catalog.
+    val webrtcJavaVersion = "1.0.0"
     with(options as StandardJavadocDocletOptions) {
         addStringOption("-patch-module", "io.github.hectorespert.jmediasoup=$classes")
         links(
