@@ -11,8 +11,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class ScalabilityModeTest {
 
-    // The cases of mediasoup-client's test.ts and those of TODO.md 2.2.3. pymediasoup returns 1, 1
-    // for all of them.
+    // The cases of mediasoup-client's test.ts, plus suffixes, empty, null and invalid modes.
+    // pymediasoup returns 1, 1 for all of them.
     @ParameterizedTest(name = "{0} -> L{1}T{2}")
     @CsvSource(
             nullValues = "null",
