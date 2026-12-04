@@ -348,7 +348,7 @@ The public API uses the webrtc-java types (`0.5.5`). Sender and receiver need no
 
 The user converts the models with their own `ObjectMapper` (`0.5.15`), so everything is configured with annotations.
 
-- [x] `1.8.1` Add `jackson-annotations` as `api` (2.22, the one Jackson 2.22 and 3.2 use), and `jackson-databind` 2 (2.22.4) and 3 (3.2.4) only for tests.
+- [x] `1.8.1` Add `jackson-annotations` as `api` (2.22, the one Jackson 2.22 and 3.2 use), and `jackson-databind` 2 (2.22.4) and 3 (3.2.4) only for tests. Dependabot raised it to 2.23, published in `0.5.1`.
 - [x] `1.8.2` Annotate the models to omit nulls and ignore unknown fields (`@JsonInclude(NON_NULL)` and `@JsonIgnoreProperties(ignoreUnknown = true)` on each JSON record; not on `ProducerOptions`, which carries a track). Required primitive components carry `@JsonProperty(required = true)`, so that their absence fails instead of giving 0.
 - [x] `1.8.3` Serialize enums with the value mediasoup expects: `@JsonValue` on `value()` and `@JsonCreator` on `fromValue()`. An unknown value fails with the message of `fromValue`.
 - [x] `1.8.4` Names that do not follow camelCase, such as `OS` and `MIS` of `NumSctpStreams` and `SctpParameters`, with `@JsonProperty`.
